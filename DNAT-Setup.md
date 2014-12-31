@@ -17,13 +17,17 @@ In short, you should consider the SNI mode first.
 
 In any case, for setting up multiple IP addresses on a single interface, refer to [here](http://xmodulo.com/how-to-assign-multiple-ip-addresses-to-one-network-interface-on-centos.html)
 
-First off, make sure that you have created `config.json` and it is correct. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct. `public_ip` should be set to the public IP of your HAproxy server. `base_ip` is the first IP to use, and then it will incrementally use the next IP address. The script will print out all these IP addresses, which you must make sure are virtual interfaces of your iptables router. `base_port` is the first port to use, after which it will use the next port incrementally. These ports must be open on your HAproxy server for incoming traffic, along with being open for outgoing traffic on your local network.
+##Setting up config.json
+Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct.
+- `public_ip` should be set to the public IP of your HAproxy server.
+- `base_ip` is the first IP to use, and then it will incrementally use the next IP address. The script will print out all these IP addresses, which you must make sure are virtual interfaces of your iptables router.
+- `base_port` is the first port to use, after which it will use the next port incrementally. These ports must be open on your HAproxy server for incoming traffic, along with being open for outgoing traffic on your local network.
 
-Make sure to sync `config.json` across all the servers/devices, these commands are intended to be run on different servers/devices.
+Make sure to sync `config.json` across all the servers/devices, as these commands are intended to be run on different servers/devices.
 
 ##Setting up HAproxy:
 
-First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to come from. A 128 MB VPS is enough.
+First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to come from. A 128 MB VPS is enough. Run these commands on that server.
 
 Clone the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
 
