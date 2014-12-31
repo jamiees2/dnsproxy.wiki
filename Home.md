@@ -1,4 +1,5 @@
 Welcome to the dnsproxy wiki!
 
 # Setup Guides
+[SNI Setup](https://github.com/jamiees2/dnsproxy/wiki/SNI-Setup)
 [DNAT Setup](https://github.com/jamiees2/dnsproxy/wiki/DNAT-Setup)
