@@ -4,3 +4,6 @@ Welcome to the dnsproxy wiki!
 - [SNI Setup](https://github.com/jamiees2/dnsproxy/wiki/SNI-Setup)
 - [DNAT Setup](https://github.com/jamiees2/dnsproxy/wiki/DNAT-Setup)
 - [Local Setup](https://github.com/jamiees2/dnsproxy/wiki/Local-Setup)
+
+# Configuration
+- [config.json](https://github.com/jamiees2/dnsproxy/wiki/Config.json)
