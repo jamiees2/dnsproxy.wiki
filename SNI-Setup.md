@@ -4,6 +4,8 @@ Use this setup if all your multimedia players are SNI-capable. (This is usually 
 
 Requires a U.S. based server (a 128 MB low end VPS is enough) and preferrably a local Dnsmasq DNS forwarder. DD-WRT routers or a Raspberry Pi will do. You can run Dnsmasq on the remote server as well but please be aware of the security and latency issues.
 
+Begin by cloning the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
+
 ##Setting up config.json
 In SNI mode, you do not have to worry about the `base_ip` and the `base_port` options. Usually the defaults set in `config-sample.json` will be enough. See here for more detailed information: https://github.com/jamiees2/dnsproxy/wiki/Config.json
 
@@ -15,9 +17,7 @@ Note: Instead of running multiple `dnsproxy.py` commands on different servers, y
 
 ##Setting up HAproxy:
 
-First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to come from. A 128 MB VPS is enough. Run these commands on that server.
-
-Clone the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
+First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to be. A 128 MB VPS is enough. Run these commands on that server.
 
 Run the generator:
 ```python dnsproxy.py -o haproxy```
