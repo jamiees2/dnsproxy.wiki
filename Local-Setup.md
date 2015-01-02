@@ -3,8 +3,7 @@
 Local mode enables DNS-unblocking on a single device which can't handle SNI but only uses a single IP address and without using another server on the network.
 
 ##Setting up config.json
-Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct.
-- `public_ip` should be set to the public IP of your HAproxy server.
+Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct. See here for more information: https://github.com/jamiees2/dnsproxy/wiki/Config.json
 - `base_ip` is the first local IP to use, and then it will incrementally use the next IP address.
 - `base_port` is the first port to use, after which it will use the next port incrementally.
 
