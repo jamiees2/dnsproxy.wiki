@@ -5,7 +5,9 @@ Use this setup if all your multimedia players are SNI-capable. (This is usually 
 Requires a U.S. based server (a 128 MB low end VPS is enough) and preferrably a local Dnsmasq DNS forwarder. DD-WRT routers or a Raspberry Pi will do. You can run Dnsmasq on the remote server as well but please be aware of the security and latency issues.
 
 ##Setting up config.json
-In SNI mode, you don't have to worry about the `base_ip` and the `base_port` options. Those options are not used, just leave them at their defaults. Make sure `iptables_location` points to the iptables executable and enter your VPS' IP address in `public_ip`. Make sure the ports 80 and 443 on your VPS are not being used by some other software like Apache2. Use ```netstat -tulpn``` to make sure.
+In SNI mode, you do not have to worry about the `base_ip` and the `base_port` options. Usually the defaults set in `config-sample.json` will be enough. See here for more detailed information: https://github.com/jamiees2/dnsproxy/wiki/Config.json
+
+Make sure the ports 80 and 443 on your VPS are not being used by some other software like Apache2. Use ```netstat -tulpn``` to make sure.
 
 Make sure to sync `config.json` across all the servers/devices, as these commands are intended to be run on different servers/devices.
 
