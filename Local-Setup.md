@@ -2,6 +2,8 @@
 
 Local mode enables DNS-unblocking on a single device which can't handle SNI but only uses a single IP address and without using another server on the network.
 
+Begin by cloning the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
+
 ##Setting up config.json
 Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct. See here for more information: https://github.com/jamiees2/dnsproxy/wiki/Config.json
 - `base_ip` is the first local IP to use, and then it will incrementally use the next IP address.
@@ -13,9 +15,7 @@ Note: Instead of running multiple `dnsproxy.py` commands on different servers, y
 
 ##Setting up HAproxy:
 
-First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to come from. A 128 MB VPS is enough. Run these commands on that server.
-
-Clone the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
+First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to be. A 128 MB VPS is enough. Run these commands on that server.
 
 Run the generator:
 ```python dnsproxy.py -o haproxy --dnat```
