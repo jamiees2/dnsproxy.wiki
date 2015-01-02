@@ -18,8 +18,7 @@ In short, you should consider the SNI mode first.
 In any case, for setting up multiple IP addresses on a single interface, refer to [here](http://xmodulo.com/how-to-assign-multiple-ip-addresses-to-one-network-interface-on-centos.html)
 
 ##Setting up config.json
-Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct.
-- `public_ip` should be set to the public IP of your HAproxy server.
+Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct. See here for information on those options: https://github.com/jamiees2/dnsproxy/wiki/Config.json
 - `base_ip` is the first IP to use, and then it will incrementally use the next IP address. The script will print out all these IP addresses, which you must make sure are virtual interfaces of your iptables router.
 - `base_port` is the first port to use, after which it will use the next port incrementally. These ports must be open on your HAproxy server for incoming traffic, along with being open for outgoing traffic on your local network.
 
