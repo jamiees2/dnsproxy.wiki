@@ -72,5 +72,5 @@ You will need to enable IP forwarding. See [here](http://www.ducea.com/2006/08/0
 
 For DD-WRT, simply paste the contents of `iptables-haproxy.sh` into the textbox under `Administration->Commands` and click Save Firewall.
 
-
-Test your new setup with http://trick77.com/dns-unblocking-setup-tester/
+## Testing
+Test your new setup here: http://dnsproxy-test.fleck.pw/
