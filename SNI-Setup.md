@@ -48,5 +48,5 @@ You can also use a hosts file, which will only work locally though.
 
 Generate it with `python dnsproxy.py -o hosts`. Append the contents of `output/hosts-haproxy.txt` to `/etc/hosts` or to `%SystemRoot%\system32\drivers\etc\hosts`, depending if your local computer is Linux or Windows.
 
-
-Test your new setup with http://trick77.com/dns-unblocking-setup-tester/
+## Testing
+Test your new setup here:  http://dnsproxy-test.fleck.pw/
