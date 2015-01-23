@@ -52,7 +52,5 @@ Then run `sudo cp output/rinetd-haproxy.conf /etc/rinetd.conf && sudo service ri
 To reset: Run `sudo service rinetd stop && sudo rm /etc/rinetd.conf`.
 
 
-
-
-
-Test your new setup with http://trick77.com/dns-unblocking-setup-tester/
+## Testing
+Test your new setup here: http://dnsproxy-test.fleck.pw/
