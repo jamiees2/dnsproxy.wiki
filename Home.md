@@ -7,3 +7,4 @@ Welcome to the dnsproxy wiki!
 
 # Configuration
 - [config.json](https://github.com/jamiees2/dnsproxy/wiki/Config.json)
+- [proxies.json](https://github.com/jamiees2/dnsproxy/wiki/proxies.json)
