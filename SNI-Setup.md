@@ -6,7 +6,7 @@ Requires a U.S. based server (a 128 MB low end VPS is enough) and preferrably a 
 
 Begin by cloning the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
 
-##Setting up config.json
+## Setting up config.json
 In SNI mode, you do not have to worry about the `base_ip` and the `base_port` options. Usually the defaults set in `config-sample.json` will be enough. See here for more detailed information: https://github.com/jamiees2/dnsproxy/wiki/Config.json
 
 Make sure the ports 80 and 443 on your VPS are not being used by some other software like Apache2. Use ```netstat -tulpn``` to make sure.
@@ -15,7 +15,7 @@ Make sure to sync `config.json` across all the servers/devices, as these command
 
 Note: Instead of running multiple `dnsproxy.py` commands on different servers, you can instead run `python dnsproxy.py -m sni` anywhere and copy the configuration files between the servers/devices.
 
-##Setting up HAproxy:
+## Setting up HAproxy:
 
 First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to be. A 128 MB VPS is enough. Run these commands on that server.
 
@@ -34,7 +34,7 @@ Copy `output/haproxy.conf` to `/etc/haproxy.cfg`.
 
 Restart HAproxy. `sudo service haproxy restart`.
 
-##Setting up DNSMasq
+## Setting up DNSMasq
 You can set this up on the same server as haproxy, but because of serious security and latency issues, i would much rather reccomend to set this up locally instead.
 
 First of all, generate the configuration by running `python dnsproxy.py -o dnsmasq`
@@ -43,7 +43,7 @@ If you are running dnsmasq on a server, like a Raspberry PI, install dnsmasq wit
 
 If you would like to setup dnsmasq on your router, assuming it is running DD-WRT, you can simply append the contents to the DNSMasq textbox under Services->DNSMasq.
 
-##Setting up the hosts file (Optional, only neccessary if you didn't bother setting up dnsmasq)
+## Setting up the hosts file (Optional, only neccessary if you didn't bother setting up dnsmasq)
 You can also use a hosts file, which will only work locally though.
 
 Generate it with `python dnsproxy.py -o hosts`. Append the contents of `output/hosts-haproxy.txt` to `/etc/hosts` or to `%SystemRoot%\system32\drivers\etc\hosts`, depending if your local computer is Linux or Windows.
