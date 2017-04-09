@@ -19,7 +19,7 @@ In any case, for setting up multiple IP addresses on a single interface, refer t
 
 Begin by cloning the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
 
-##Setting up config.json
+## Setting up config.json
 Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct. See here for information on those options: https://github.com/jamiees2/dnsproxy/wiki/Config.json
 - `base_ip` is the first IP to use, and then it will incrementally use the next IP address. The script will print out all these IP addresses, which you must make sure are virtual interfaces of your iptables router.
 - `base_port` is the first port to use, after which it will use the next port incrementally. These ports must be open on your HAproxy server for incoming traffic, along with being open for outgoing traffic on your local network.
@@ -28,7 +28,7 @@ Make sure to sync `config.json` across all the servers/devices, as these command
 
 Note: Instead of running multiple `dnsproxy.py` commands on different servers, you can instead run `python dnsproxy.py -m dnat` anywhere and copy the configuration files between the servers/devices.
 
-##Setting up HAproxy:
+## Setting up HAproxy:
 
 First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to be. A 128 MB VPS is enough. Run these commands on that server.
 
@@ -47,7 +47,7 @@ Copy `output/haproxy.conf` to `/etc/haproxy.cfg`.
 
 Restart HAproxy. `sudo service haproxy restart`.
 
-##Setting up DNSMasq
+## Setting up DNSMasq
 You can set this up on the same server as haproxy, but because of serious security and latency issues, i would much rather reccomend to set this up locally instead.
 
 First of all, generate the configuration by running `python dnsproxy.py -o dnsmasq --dnat`
@@ -56,12 +56,12 @@ If you are running dnsmasq on a server, like a Raspberry PI, install dnsmasq wit
 
 If you would like to setup dnsmasq on your router, assuming it is running DD-WRT, you can simply append the contents to the DNSMasq textbox under Services->DNSMasq.
 
-##Setting up the hosts file (Optional, only neccessary if you didn't bother setting up dnsmasq)
+## Setting up the hosts file (Optional, only neccessary if you didn't bother setting up dnsmasq)
 You can also use a hosts file, which will only work locally though.
 
 Generate it with `python dnsproxy.py -o hosts --dnat`. Append the contents of `output/hosts-haproxy.txt` to `/etc/hosts` or to `%SystemRoot%\system32\drivers\etc\hosts`, depending if your local computer is Linux or Windows.
 
-##Setting up iptables
+## Setting up iptables
 This has to be on a local server, or on whatever server you happen to have allocated an IPv4 block for. If it is local, and you setup dnsmasq locally, you can use the same server.
 Generate the iptables script with `python dnsproxy.py -o iptables --dnat`
 
