@@ -4,7 +4,7 @@ Local mode enables DNS-unblocking on a single device which can't handle SNI but 
 
 Begin by cloning the repo: `git clone https://github.com/jamiees2/dnsproxy.git`.
 
-##Setting up config.json
+## Setting up config.json
 Make sure that you have created `config.json` and it is correct. There is a sample, `config-sample.json`, which you can base your configuration on. Importantly, make sure `public_ip`, `base_ip`, and `base_port` are all correct. See here for more information: https://github.com/jamiees2/dnsproxy/wiki/Config.json
 - `base_ip` is the first local IP to use, and then it will incrementally use the next IP address.
 - `base_port` is the first port to use, after which it will use the next port incrementally.
@@ -13,7 +13,7 @@ Make sure to sync `config.json` across all the servers/devices, as these command
 
 Note: Instead of running multiple `dnsproxy.py` commands on different servers, you can instead run `python dnsproxy.py -m local` anywhere and copy the configuration files between the servers/devices.
 
-##Setting up HAproxy:
+## Setting up HAproxy:
 
 First, provision a server from any VPS provider, but make sure it is located in the country you would like your location to be. A 128 MB VPS is enough. Run these commands on that server.
 
@@ -32,7 +32,7 @@ Copy `output/haproxy.conf` to `/etc/haproxy.cfg`.
 
 Restart HAproxy. `sudo service haproxy restart`.
 
-##Setting up the hosts file
+## Setting up the hosts file
 Generate the hosts file with `python dnsproxy.py -o hosts --dnat`. Append the contents of `output/hosts-haproxy.txt` to `/etc/hosts` or to `%SystemRoot%\system32\drivers\etc\hosts`, depending if your local computer is Linux or Windows.
 
 To reset: Clean out appended entries of the hosts file. On Linux you can run `sudo sed -i '/### GENERATED/d' /etc/hosts`
